@@ -1,12 +1,11 @@
 {% extends 'galeria/base.html' %}
-{% load static %}
 {% block content %}
+{% load static %}
             <section class="conteudo">
                 <section class="banner">
                     <img class="banner__imagem" src="{%static '/assets/imagens/Banner(2).png' %}" alt="banner Alura Space">
                     <h1 class="banner__titulo"> A galeria mais completa de fotos do espaço!</h1>
                 </section>
-                {% if user.is_authenticated %}
                 <section class="tags">
                     <p class="tags__titulo">Busque por tags:</p>
                     <ul class="tags__lista">
@@ -23,35 +22,37 @@
                         {% for fotografia in cards %}
                     
                         <ul class="cards__lista">
-                                <li class="card">
+                            
+                                <li class="p-3 mb-2 bg-transparent">
                                     <a href="{% url 'imagem' fotografia.id %}">
                                         {% if fotografia.foto == '' or fotografia.foto == null %}
                                         <img class="card__imagem" src="{% static '/assets/imagens/galeria/not-found.png' %}" alt="foto">
                                         {% else %}
                                         <img class="card__imagem" src="{{ fotografia.foto.url }}" alt="foto">
-                                    </a>
                                         {% endif %}
-                                    <div class="p-3 mb-2 bg-dark text-white"> 
-                                        <span class="card__tag">{{fotografia.categoria}}</span>
-                                        <div class="card__info">
-                                            <p class="card__titulo">{{ fotografia.nome }}</p>
-                                            <div class="card__texto">
-                                                <p class="card__descricao">{{ fotografia.legenda }}</p>
-                                                <span>
-                                                    <img src="{%static '/assets/ícones/1x/favorite_outline.png' %}" alt="ícone de coração">
-                                        </span>
-                                            </div>
+                                    </a>
+                                    
+                                    
+                                    <div class="card__info shadow-lg p-3 mb-5 bg-transparent rounded text-white">
+                                        
+                                        <p class="card__titulo">{{ fotografia.nome }}</p>
+                                        
+                                        <div class="card__texto">
+                                            <p class="card__descricao">{{ fotografia.legenda }}</p>
+                                            <span>
+                                                
+                                                <img src="{%static '/assets/ícones/1x/favorite_outline.png' %}" alt="ícone de coração">
+                                            </span>
                                         </div>
                                     </div>    
                                 </li>
-                        {% endfor %}
-                        {% endif %} 
+                        {% endfor %} 
                         {% else %}
                         <div class="imagem__texto">
                             <p>Fotografias não encontradas.</p>
                         </div>
-                        {% endif %} 
                         </ul>
+                        {% endif %}
                     </div>
                 </section>
             </section>
